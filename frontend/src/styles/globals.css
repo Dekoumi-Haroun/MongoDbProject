@@ -1,0 +1,82 @@
+﻿:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #0a192f;
+  color: #e6f1ff;
+  font-family: var(--font-body);
+}
+
+.app-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.app-ambient::before {
+  content: "";
+  position: absolute;
+  width: 70vw;
+  height: 70vw;
+  top: -20vw;
+  right: -10vw;
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.22), transparent 60%);
+  filter: blur(30px);
+}
+
+.app-ambient::after {
+  content: "";
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  bottom: -25vw;
+  left: -15vw;
+  background: radial-gradient(circle, rgba(157, 80, 187, 0.2), transparent 60%);
+  filter: blur(40px);
+}
+
+.glass-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 181, 71, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 181, 71, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 181, 71, 0);
+  }
+}
+
+.stock-pulse {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 181, 71, 0.15);
+  animation: pulseGlow 1.6s infinite;
+}
+
+.highlight {
+  background: rgba(0, 210, 255, 0.2);
+  color: inherit;
+  padding: 0 4px;
+  border-radius: 4px;
+}
